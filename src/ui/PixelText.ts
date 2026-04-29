@@ -117,7 +117,7 @@ export class PixelText {
     for (let row = 0; row < CHAR_HEIGHT; row++) {
       const bits = bitmap[row];
       for (let col = 0; col < CHAR_WIDTH; col++) {
-        if (bits & (1 << (CHAR_WIDTH - col))) {
+        if (bits & (1 << (CHAR_WIDTH - col + 1))) {
           ctx.fillRect(
             Math.floor(x + col * scale),
             Math.floor(y + row * scale),

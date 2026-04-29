@@ -18,8 +18,8 @@ export class LevelCompleteScene extends SceneBase {
 
     const w = GAME_CONFIG.LOGICAL_WIDTH;
     this.buttons = [
-      new Button({ text: 'NEXT LEVEL', x: w / 2 - 55, y: 320, width: 110, height: 24, color: '#2a4a2a' }),
-      new Button({ text: 'MENU', x: w / 2 - 40, y: 360, width: 80, height: 20, color: '#2a2a4a' }),
+      new Button({ text: 'NEXT LEVEL', x: w / 2 - 80, y: 330, width: 160, height: 36, color: '#2a4a2a' }),
+      new Button({ text: 'MENU', x: w / 2 - 60, y: 384, width: 120, height: 30 }),
     ];
   }
 
@@ -27,13 +27,12 @@ export class LevelCompleteScene extends SceneBase {
 
   render(ctx: CanvasRenderingContext2D): void {
     const w = GAME_CONFIG.LOGICAL_WIDTH;
-    PixelText.drawCentered(ctx, 'LEVEL CLEAR!', w / 2, 160, '#2ed573', 2);
-    PixelText.drawCentered(ctx, `LEVEL ${this.level}`, w / 2, 210, '#e0e0e0', 1);
-    PixelText.drawCentered(ctx, `SCORE: ${this.score}`, w / 2, 260, '#ffe66d', 1);
+    PixelText.drawCentered(ctx, 'LEVEL CLEAR!', w / 2, 140, '#2ed573', 3);
+    PixelText.drawCentered(ctx, `LEVEL ${this.level}`, w / 2, 200, '#e0e0e0', 2);
+    PixelText.drawCentered(ctx, `SCORE: ${this.score}`, w / 2, 250, '#ffe66d', 2);
 
-    // 评级（简单基于分数）
     const rank = this.score >= 500 ? 'S' : this.score >= 300 ? 'A' : this.score >= 150 ? 'B' : 'C';
-    PixelText.drawCentered(ctx, `RANK: ${rank}`, w / 2, 290, rank === 'S' ? '#ffe66d' : '#e0e0e0', 1);
+    PixelText.drawCentered(ctx, `RANK: ${rank}`, w / 2, 290, rank === 'S' ? '#ffe66d' : '#e0e0e0', 2);
 
     for (const btn of this.buttons) {
       btn.render(ctx);

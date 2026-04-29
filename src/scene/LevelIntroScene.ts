@@ -30,13 +30,12 @@ export class LevelIntroScene extends SceneBase {
 
   render(ctx: CanvasRenderingContext2D): void {
     const w = GAME_CONFIG.LOGICAL_WIDTH;
-    PixelText.drawCentered(ctx, 'LEVEL', w / 2, 200, '#888888', 2);
-    PixelText.drawCentered(ctx, String(this.level), w / 2, 250, '#e74c3c', 4);
-    PixelText.drawCentered(ctx, 'GET READY...', w / 2, 320, '#e0e0e0', 1);
+    PixelText.drawCentered(ctx, 'LEVEL', w / 2, 180, '#888888', 3);
+    PixelText.drawCentered(ctx, String(this.level), w / 2, 230, '#e74c3c', 5);
+    PixelText.drawCentered(ctx, 'GET READY...', w / 2, 320, '#e0e0e0', 2);
   }
 
   handleInput(_type: string, _data: InputEventData): void {
-    // 跳过等待
     Game.getInstance().transitionTo(GameState.PLAYING, {
       mode: 'adventure',
       level: this.level,

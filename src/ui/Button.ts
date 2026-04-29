@@ -9,6 +9,7 @@ export interface ButtonConfig {
   color?: string;
   textColor?: string;
   activeColor?: string;
+  textScale?: number;
 }
 
 export class Button {
@@ -20,6 +21,7 @@ export class Button {
       color: '#2a2a4a',
       textColor: '#e0e0e0',
       activeColor: '#4a4a6a',
+      textScale: 2,
       ...config,
     };
   }
@@ -27,9 +29,8 @@ export class Button {
   render(ctx: CanvasRenderingContext2D): void {
     const c = this.config;
     const bgColor = this.isPressed ? c.activeColor : c.color;
-
-    // 按下偏移效果
     const offsetY = this.isPressed ? 2 : 0;
+    const s = c.textScale!;
 
     // 按钮 shadow
     ctx.fillStyle = '#0a0a1a';
@@ -45,13 +46,12 @@ export class Button {
     ctx.fillRect(c.x, c.y + offsetY, 1, c.height);
 
     // 文字居中
-    const textW = PixelText.measure(c.text, 1);
+    const textW = PixelText.measure(c.text, s, 1);
     const textX = c.x + (c.width - textW) / 2;
-    const textY = c.y + offsetY + (c.height - 7) / 2;
-    PixelText.draw(ctx, c.text, textX, textY, c.textColor!);
+    const textY = c.y + offsetY + (c.height - 7 * s) / 2;
+    PixelText.draw(ctx, c.text, textX, textY, c.textColor!, s, 1);
   }
 
-  /** 检测点击是否在按钮内 */
   hitTest(x: number, y: number): boolean {
     const c = this.config;
     return x >= c.x && x <= c.x + c.width &&

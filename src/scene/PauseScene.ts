@@ -12,23 +12,22 @@ export class PauseScene extends SceneBase {
   enter(_prevState: GameState): void {
     const w = GAME_CONFIG.LOGICAL_WIDTH;
     this.buttons = [
-      new Button({ text: 'RESUME',  x: w / 2 - 50, y: 220, width: 100, height: 22 }),
-      new Button({ text: 'RESTART', x: w / 2 - 50, y: 256, width: 100, height: 22 }),
-      new Button({ text: 'MENU',    x: w / 2 - 50, y: 292, width: 100, height: 22 }),
+      new Button({ text: 'RESUME',  x: w / 2 - 70, y: 220, width: 140, height: 32 }),
+      new Button({ text: 'RESTART', x: w / 2 - 70, y: 268, width: 140, height: 32 }),
+      new Button({ text: 'MENU',    x: w / 2 - 70, y: 316, width: 140, height: 32 }),
     ];
   }
 
   update(_dt: number): void {}
 
   render(ctx: CanvasRenderingContext2D): void {
-    // 半透明遮罩
     ctx.save();
     ctx.globalAlpha = 0.7;
     ctx.fillStyle = '#0a0a1a';
     ctx.fillRect(0, 0, GAME_CONFIG.LOGICAL_WIDTH, GAME_CONFIG.LOGICAL_HEIGHT);
     ctx.restore();
 
-    PixelText.drawCentered(ctx, 'PAUSED', GAME_CONFIG.LOGICAL_WIDTH / 2, 170, '#e0e0e0', 2);
+    PixelText.drawCentered(ctx, 'PAUSED', GAME_CONFIG.LOGICAL_WIDTH / 2, 160, '#e0e0e0', 3);
 
     for (const btn of this.buttons) {
       btn.render(ctx);
@@ -40,16 +39,9 @@ export class PauseScene extends SceneBase {
     for (let i = 0; i < this.buttons.length; i++) {
       if (this.buttons[i].hitTest(data.x, data.y)) {
         switch (i) {
-          case 0: // Resume
-            Game.getInstance().transitionTo(GameState.PLAYING);
-            // 通知 GameScene 恢复
-            break;
-          case 1: // Restart
-            Game.getInstance().transitionTo(GameState.PLAYING, 'restart');
-            break;
-          case 2: // Menu
-            Game.getInstance().transitionTo(GameState.MENU);
-            break;
+          case 0: Game.getInstance().transitionTo(GameState.PLAYING); break;
+          case 1: Game.getInstance().transitionTo(GameState.PLAYING, 'restart'); break;
+          case 2: Game.getInstance().transitionTo(GameState.MENU); break;
         }
         return;
       }

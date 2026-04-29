@@ -1,11 +1,10 @@
-import { GameState } from '../core/types';
+import { GameState, GameMode } from '../core/types';
 import type { InputEventData } from '../core/types';
 import { SceneBase } from './SceneBase';
 import { Game } from '../core/Game';
 import { PixelText } from '../ui/PixelText';
 import { Button } from '../ui/Button';
 import { GAME_CONFIG } from '../config/GameConfig';
-import { GameMode } from '../core/types';
 
 export class BlitzResultScene extends SceneBase {
   private score = 0;
@@ -19,8 +18,8 @@ export class BlitzResultScene extends SceneBase {
 
     const w = GAME_CONFIG.LOGICAL_WIDTH;
     this.buttons = [
-      new Button({ text: 'RETRY', x: w / 2 - 50, y: 340, width: 100, height: 24, color: '#4a2a2a' }),
-      new Button({ text: 'MENU',  x: w / 2 - 50, y: 380, width: 100, height: 22 }),
+      new Button({ text: 'RETRY', x: w / 2 - 70, y: 350, width: 140, height: 32, color: '#4a2a2a' }),
+      new Button({ text: 'MENU',  x: w / 2 - 70, y: 398, width: 140, height: 32 }),
     ];
 
     const storage = Game.getInstance().getStorage();
@@ -37,19 +36,21 @@ export class BlitzResultScene extends SceneBase {
 
   render(ctx: CanvasRenderingContext2D): void {
     const w = GAME_CONFIG.LOGICAL_WIDTH;
-    PixelText.drawCentered(ctx, 'TIME UP!', w / 2, 140, '#ff9f43', 2);
-    PixelText.drawCentered(ctx, 'BLITZ RESULT', w / 2, 180, '#888888', 1);
+    PixelText.drawCentered(ctx, 'TIME UP!', w / 2, 120, '#ff9f43', 3);
+    PixelText.drawCentered(ctx, 'BLITZ RESULT', w / 2, 170, '#888888', 2);
 
-    PixelText.drawCentered(ctx, `SCORE: ${this.score}`, w / 2, 230, '#ffe66d', 2);
-    PixelText.drawCentered(ctx, `MAX COMBO: ${this.maxCombo}`, w / 2, 270, '#e0e0e0', 1);
+    PixelText.drawCentered(ctx, `${this.score}`, w / 2, 230, '#ffe66d', 4);
+    PixelText.drawCentered(ctx, 'SCORE', w / 2, 200, '#888888', 2);
+
+    PixelText.drawCentered(ctx, `MAX COMBO: ${this.maxCombo}`, w / 2, 290, '#e0e0e0', 2);
 
     const storage = Game.getInstance().getStorage();
     const best = storage.getHighScore(GameMode.BLITZ);
     if (this.score > best) {
       storage.setHighScore(GameMode.BLITZ, this.score);
-      PixelText.drawCentered(ctx, 'NEW BEST!', w / 2, 300, '#ffe66d', 1);
+      PixelText.drawCentered(ctx, 'NEW BEST!', w / 2, 320, '#ffe66d', 2);
     } else {
-      PixelText.drawCentered(ctx, `BEST: ${best}`, w / 2, 300, '#888888', 1);
+      PixelText.drawCentered(ctx, `BEST: ${best}`, w / 2, 320, '#888888', 2);
     }
 
     for (const btn of this.buttons) {
