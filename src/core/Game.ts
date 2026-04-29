@@ -4,6 +4,7 @@ import { Renderer } from './Renderer';
 import { StorageManager } from './Storage';
 import { InputManager } from './Input';
 import { AudioManager } from './Audio';
+import { SettingsManager } from './Settings';
 
 export class Game {
   private static instance: Game;
@@ -11,6 +12,7 @@ export class Game {
   private scenes: Map<GameState, SceneLifecycle> = new Map();
   private renderer: Renderer;
   private storage: StorageManager;
+  private settings: SettingsManager;
   private input: InputManager;
   private audio: AudioManager;
   public isTransitioning = false;
@@ -18,8 +20,13 @@ export class Game {
   private constructor() {
     this.renderer = new Renderer();
     this.storage = new StorageManager();
+    this.settings = new SettingsManager(this.storage);
     this.input = new InputManager();
     this.audio = new AudioManager();
+
+    // 从设置恢复音频状态
+    this.audio.setVolume(this.settings.getVolume());
+    this.audio.setMuted(this.settings.isMuted());
   }
 
   static getInstance(): Game {
@@ -35,6 +42,10 @@ export class Game {
 
   getStorage(): StorageManager {
     return this.storage;
+  }
+
+  getSettings(): SettingsManager {
+    return this.settings;
   }
 
   getAudio(): AudioManager {

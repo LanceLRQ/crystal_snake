@@ -57,6 +57,10 @@ export class GameScene extends SceneBase {
   // 当前活跃方向（摇杆显示用）
   private activeDir: Direction = Direction.NONE;
 
+  private get audio() {
+    return Game.getInstance().getAudio();
+  }
+
   enter(_prevState: GameState, data?: unknown): void {
     this.spriteCache = new SpriteCache();
     this.spriteCache.init();
@@ -245,8 +249,8 @@ export class GameScene extends SceneBase {
     }
 
     if (result === SnakeResult.SHIELD_HIT) {
-      // 护盾被消耗，粒子效果
       this.particles.emitEatApple(state.body[0].x * GAME_CONFIG.GRID_SIZE, GAME_CONFIG.GAME_AREA_TOP + state.body[0].y * GAME_CONFIG.GRID_SIZE);
+      this.audio.playTone('SHIELD_BREAK');
       return;
     }
 
@@ -255,6 +259,8 @@ export class GameScene extends SceneBase {
       const food = this.foodManager.checkEat(head);
       if (food) {
         this.onEatFood(food);
+      } else if (this.snake.getDotsEaten() > 0) {
+        // 移动 tick 音（不吃食物时轻响）
       }
     }
   }
@@ -287,25 +293,30 @@ export class GameScene extends SceneBase {
     if (this.score >= this.extraLifeThreshold && this.lives < GAME_CONFIG.MAX_LIVES) {
       this.lives++;
       this.extraLifeThreshold += GAME_CONFIG.EXTRA_LIFE_SCORE;
+      this.audio.playTone('EXTRA_LIFE');
     }
 
-    // 食物效果
+    // 食物效果 + 音效
     switch (food.type) {
       case FoodType.APPLE:
         this.snake.grow(props.growth);
         this.particles.emitEatApple(px, py);
+        this.audio.playTone('EAT_APPLE');
         break;
       case FoodType.COIN:
       case FoodType.DIAMOND:
         this.snake.grow(Math.max(0, props.growth));
         this.particles.emitEatSpecial(px, py, props.color);
+        this.audio.playTone('EAT_SPECIAL');
         break;
       case FoodType.CRAB:
         this.snake.shrink(Math.abs(props.growth));
         this.particles.emitShrink(px, py);
+        this.audio.playTone('EAT_SPECIAL');
         break;
       case FoodType.BOMB: {
         this.particles.emitBomb(px, py);
+        this.audio.playTone('BOMB_EXPLODE');
         if (this.mode === GameMode.ADVENTURE) {
           this.levelManager.bombExplode(food.pos);
           this.foodManager.setObstacles(this.levelManager.getObstacles());
@@ -315,21 +326,25 @@ export class GameScene extends SceneBase {
       case FoodType.SPEED_BOOST:
         this.snake.activateSpeedBoost();
         this.particles.emitEatSpecial(px, py, props.color);
+        this.audio.playTone('EAT_POWERUP');
         break;
       case FoodType.SHIELD:
         this.snake.activateShield();
         this.particles.emitEatSpecial(px, py, props.color);
+        this.audio.playTone('EAT_POWERUP');
         break;
     }
 
-    // Combo 粒子
+    // Combo 粒子 + 音效
     if (this.combo.getCount() >= 2) {
       this.particles.emitCombo(px, py - 10);
+      this.audio.playTone('COMBO_TRIGGER');
     }
 
     // 闯关模式过关检查
     if (this.mode === GameMode.ADVENTURE) {
       if (this.levelManager.onFoodEaten()) {
+        this.audio.playTone('LEVEL_WIN');
         Game.getInstance().transitionTo(GameState.LEVEL_COMPLETE, {
           level: this.level,
           score: this.score,
@@ -343,6 +358,7 @@ export class GameScene extends SceneBase {
     this.deathTimer = 0;
     this.deathFlashCount = 0;
     this.particles.emitDeath(this.snake.getState().body);
+    this.audio.playTone('SNAKE_DEATH');
   }
 
   private updateDeathAnimation(dt: number): void {

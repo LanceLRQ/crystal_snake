@@ -46,8 +46,8 @@ export class BootScene extends SceneBase {
 
   handleInput(type: string, _data: InputEventData): void {
     if (type === 'touchstart' || type === 'swipe') {
-      // 解锁音频
       const game = Game.getInstance();
+      game.getAudio().unlock();
       game.transitionTo(GameState.MENU);
     }
   }
