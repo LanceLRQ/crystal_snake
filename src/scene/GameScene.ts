@@ -13,6 +13,7 @@ import { HUD } from '../ui/HUD';
 import { VirtualJoystick } from '../ui/VirtualJoystick';
 import { SpriteCache } from '../asset/SpriteCache';
 import { PixelText } from '../ui/PixelText';
+import { VisibilityHandler } from '../core/Visibility';
 
 enum DeathPhase {
   NONE,
@@ -112,6 +113,17 @@ export class GameScene extends SceneBase {
     this.foodManager.init(this.snake.getState().body);
     this.foodManager.setObstacles(obstacles);
     this.updateHUD();
+
+    // 后台切换自动暂停
+    VisibilityHandler.register(() => {
+      if (Game.getInstance().getState() === GameState.PLAYING) {
+        Game.getInstance().transitionTo(GameState.PAUSE);
+      }
+    });
+  }
+
+  exit(): void {
+    VisibilityHandler.unregister();
   }
 
   update(dt: number): void {

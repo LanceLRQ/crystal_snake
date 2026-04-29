@@ -16,7 +16,7 @@ export class MenuScene extends SceneBase {
       new Button({ text: 'CLASSIC',   x: w / 2 - 60, y: 200, width: 120, height: 24, color: '#2a2a4a' }),
       new Button({ text: 'ADVENTURE', x: w / 2 - 60, y: 236, width: 120, height: 24, color: '#2a2a4a' }),
       new Button({ text: 'BLITZ',     x: w / 2 - 60, y: 272, width: 120, height: 24, color: '#2a2a4a' }),
-      new Button({ text: 'HOW TO',    x: w / 2 - 60, y: 328, width: 120, height: 20, color: '#1a1a2e', textColor: '#888888' }),
+      new Button({ text: 'SETTINGS',  x: w / 2 - 60, y: 328, width: 120, height: 20, color: '#1a1a2e', textColor: '#888888' }),
     ];
     this.selectedBtn = -1;
   }
@@ -82,7 +82,7 @@ export class MenuScene extends SceneBase {
       case 0: Game.getInstance().transitionTo(GameState.PLAYING, 'classic'); break;
       case 1: Game.getInstance().transitionTo(GameState.LEVEL_INTRO, 'adventure'); break;
       case 2: Game.getInstance().transitionTo(GameState.PLAYING, 'blitz'); break;
-      case 3: Game.getInstance().transitionTo(GameState.TUTORIAL); break;
+      case 3: Game.getInstance().transitionTo(GameState.SETTINGS); break;
     }
   }
 }

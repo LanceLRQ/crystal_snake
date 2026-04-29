@@ -9,6 +9,7 @@ import { LevelCompleteScene } from './scene/LevelCompleteScene';
 import { GameOverScene } from './scene/GameOverScene';
 import { BlitzResultScene } from './scene/BlitzResultScene';
 import { LevelIntroScene } from './scene/LevelIntroScene';
+import { SettingsScene } from './scene/SettingsScene';
 
 const canvas = document.getElementById('game-canvas') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
@@ -40,6 +41,7 @@ game.registerScene(GameState.LEVEL_COMPLETE, new LevelCompleteScene());
 game.registerScene(GameState.GAME_OVER, new GameOverScene());
 game.registerScene(GameState.BLITZ_RESULT, new BlitzResultScene());
 game.registerScene(GameState.LEVEL_INTRO, new LevelIntroScene());
+game.registerScene(GameState.SETTINGS, new SettingsScene());
 
 game.init(canvas);
 

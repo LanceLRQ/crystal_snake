@@ -5,6 +5,7 @@ import { Game } from '../core/Game';
 import { PixelText } from '../ui/PixelText';
 import { Button } from '../ui/Button';
 import { GAME_CONFIG } from '../config/GameConfig';
+import { ShareUtil } from '../core/Share';
 
 export class GameOverScene extends SceneBase {
   private score = 0;
@@ -21,7 +22,8 @@ export class GameOverScene extends SceneBase {
     const w = GAME_CONFIG.LOGICAL_WIDTH;
     this.buttons = [
       new Button({ text: 'RETRY', x: w / 2 - 50, y: 300, width: 100, height: 24, color: '#4a2a2a' }),
-      new Button({ text: 'MENU',  x: w / 2 - 50, y: 340, width: 100, height: 22 }),
+      new Button({ text: 'SHARE', x: w / 2 - 50, y: 336, width: 100, height: 20, color: '#2a4a4a' }),
+      new Button({ text: 'MENU',  x: w / 2 - 50, y: 368, width: 100, height: 22 }),
     ];
 
     // 保存排行榜
@@ -69,7 +71,11 @@ export class GameOverScene extends SceneBase {
             const modeStr = this.mode === GameMode.ADVENTURE ? 'adventure' : this.mode === GameMode.BLITZ ? 'blitz' : 'classic';
             Game.getInstance().transitionTo(GameState.PLAYING, modeStr);
             break;
-          case 1: Game.getInstance().transitionTo(GameState.MENU); break;
+          case 1:
+            const modeName = this.mode === GameMode.ADVENTURE ? '闯关' : this.mode === GameMode.BLITZ ? '限时' : '经典';
+            ShareUtil.share(this.score, modeName);
+            break;
+          case 2: Game.getInstance().transitionTo(GameState.MENU); break;
         }
         return;
       }
