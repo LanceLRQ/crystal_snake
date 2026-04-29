@@ -32,7 +32,12 @@ export class InputManager {
     this.canvas.addEventListener('touchmove', this.onTouchMove.bind(this), { passive: false });
     this.canvas.addEventListener('touchend', this.onTouchEnd.bind(this), { passive: false });
 
-    // 键盘事件（桌面调试用）
+    // 鼠标事件（桌面端）
+    this.canvas.addEventListener('mousedown', this.onMouseDown.bind(this));
+    this.canvas.addEventListener('mousemove', this.onMouseMove.bind(this));
+    this.canvas.addEventListener('mouseup', this.onMouseUp.bind(this));
+
+    // 键盘事件
     window.addEventListener('keydown', this.onKeyDown.bind(this));
 
     // 页面可见性
@@ -193,12 +198,49 @@ export class InputManager {
 
   private onVisibilityChange(): void {
     if (document.hidden) {
-      // 页面不可见时自动暂停，由 Game 场景处理
       this.callback?.('visibility_hidden', {
         type: 'touchend',
         x: 0, y: 0,
       });
     }
+  }
+
+  private onMouseDown(e: MouseEvent): void {
+    if (!this.isActive || !this.callback) return;
+    const pos = this.toLogical(e.clientX, e.clientY);
+    this.touchStartX = pos.x;
+    this.touchStartY = pos.y;
+    this.touchStartTime = Date.now();
+
+    // 十字键方向
+    const dir = this.getDpadDirection(pos.x, pos.y);
+    if (dir !== Direction.NONE) {
+      this.callback('touchstart', {
+        type: 'touchstart',
+        x: pos.x,
+        y: pos.y,
+        direction: dir,
+      });
+    } else {
+      // 普通点击（按钮等）
+      this.callback('touchstart', {
+        type: 'touchstart',
+        x: pos.x,
+        y: pos.y,
+      });
+    }
+  }
+
+  private onMouseMove(_e: MouseEvent): void {
+    // 鼠标移动暂不需要处理
+  }
+
+  private onMouseUp(_e: MouseEvent): void {
+    if (!this.isActive || !this.callback) return;
+    this.callback('touchend', {
+      type: 'touchend',
+      x: 0, y: 0,
+    });
   }
 
   /** 清理事件（可选，用于销毁时） */
